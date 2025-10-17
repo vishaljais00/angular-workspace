@@ -1,0 +1,68 @@
+<div class="employee-view-container">
+  @if (employee(); as emp) {
+    <div class="view-header">
+      <h1>Employee Details</h1>
+      <div class="action-buttons">
+        <a [routerLink]="['/employees/edit', emp.id]" class="btn btn-warning">Edit</a>
+        <button (click)="deleteEmployee()" class="btn btn-danger">Delete</button>
+        <a routerLink="/employees" class="btn btn-secondary">Back to List</a>
+      </div>
+    </div>
+
+    <div class="employee-card">
+      <div class="employee-header">
+        <div class="employee-avatar">
+          {{ emp.firstName.charAt(0) }}{{ emp.lastName.charAt(0) }}
+        </div>
+        <div class="employee-title">
+          <h2>{{ emp.firstName }} {{ emp.lastName }}</h2>
+          <p class="position">{{ emp.position }}</p>
+        </div>
+      </div>
+
+      <div class="employee-details">
+        <div class="detail-section">
+          <h3>Contact Information</h3>
+          <div class="detail-row">
+            <span class="label">Email:</span>
+            <span class="value">{{ emp.email }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Phone:</span>
+            <span class="value">{{ emp.phone }}</span>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Employment Details</h3>
+          <div class="detail-row">
+            <span class="label">Employee ID:</span>
+            <span class="value">{{ emp.id }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Department:</span>
+            <span class="value">{{ emp.department }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Position:</span>
+            <span class="value">{{ emp.position }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Hire Date:</span>
+            <span class="value">{{ emp.hireDate | date:'longDate' }}</span>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Compensation</h3>
+          <div class="detail-row">
+            <span class="label">Salary:</span>
+            <span class="value salary">${{ emp.salary | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="loading">Loading employee details...</div>
+  }
+</div>

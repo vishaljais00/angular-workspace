@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Angular Element Host - Props Demo</title>
+    <link rel="stylesheet" href="./modules/angular-element-demo/dist/angular-element-demo/browser/styles.css">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .demo-section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .demo-section h2 {
+        margin-top: 0;
+        color: #333;
+      }
+      .controls {
+        margin: 20px 0;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .btn:hover {
+        background: #0056b3;
+      }
+      .btn.secondary {
+        background: #6c757d;
+      }
+      .btn.secondary:hover {
+        background: #545b62;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-section">
+      <h1>Angular Element Props Demo</h1>
+      <p>This page demonstrates how to pass props to an Angular Element and use them in your Angular application.</p>
+    </div>
+
+    <div class="demo-section">
+      <h2>Widget with Props</h2>
+      <my-angular-widget 
+        id="widget-123" 
+        config='{"theme": "dark", "language": "en", "maxItems": 3, "features": ["search", "export", "filter"]}' 
+        href="/">
+      </my-angular-widget>
+    </div>
+
+    <div class="demo-section">
+      <h2>Dynamic Prop Controls</h2>
+      <p>Use these buttons to dynamically update the widget props:</p>
+      <div class="controls">
+        <button class="btn" onclick="updateToLightTheme()">Switch to Light Theme</button>
+        <button class="btn" onclick="updateToDarkTheme()">Switch to Dark Theme</button>
+        <button class="btn" onclick="increaseMaxItems()">Increase Max Items</button>
+        <button class="btn" onclick="decreaseMaxItems()">Decrease Max Items</button>
+        <button class="btn secondary" onclick="addRandomFeature()">Add Random Feature</button>
+        <button class="btn secondary" onclick="logCurrentProps()">Log Props to Console</button>
+      </div>
+      
+      <h3>Href Navigation Tests:</h3>
+      <div class="controls">
+        <button class="btn" onclick="setEmptyHref()">Set Empty Href (→ Root Route)</button>
+        <button class="btn" onclick="setInternalRoute()">Set Internal Route (→ /emp/1)</button>
+        <button class="btn" onclick="setExternalUrl()">Set External URL (→ Google)</button>
+        <button class="btn secondary" onclick="setApiUrl()">Set API URL (→ External API)</button>
+      </div>
+    </div>
+
+    <!-- Load Angular bundle as ES modules -->
+    <script type="module" src="./dist/app-one/browser/polyfills.js"></script>
+    <script type="module" src="./dist/app-one/browser/main.js"></script>
+
+    <script>
+      let currentMaxItems = 3;
+      let currentFeatures = ['search', 'export', 'filter'];
+      
+      // Wait for the Angular element to be defined
+      customElements.whenDefined('my-angular-widget').then(() => {
+        console.log('🎉 Angular widget is ready!');
+        const widget = document.querySelector('my-angular-widget');
+        
+        // Auto-update props every 10 seconds for demo
+        setInterval(() => {
+          const randomThemes = ['light', 'dark', 'blue', 'green'];
+          const randomTheme = randomThemes[Math.floor(Math.random() * randomThemes.length)];
+          
+          widget.setAttribute('config', JSON.stringify({
+            theme: randomTheme,
+            language: 'en',
+            maxItems: currentMaxItems,
+            features: currentFeatures,
+            autoUpdated: true,
+            timestamp: new Date().toISOString()
+          }));
+          
+          console.log(`🔄 Auto-updated theme to: ${randomTheme}`);
+        }, 10000);
+
+        // Make widget globally accessible for button functions
+        window.widget = widget;
+      });
+
+      // Button functions
+      function updateToLightTheme() {
+        window.widget.setAttribute('config', JSON.stringify({
+          theme: 'light',
+          language: 'en',
+          maxItems: currentMaxItems,
+          features: currentFeatures,
+          manualUpdate: 'light theme'
+        }));
+        console.log('🌞 Switched to light theme');
+      }
+
+      function updateToDarkTheme() {
+        window.widget.setAttribute('config', JSON.stringify({
+          theme: 'dark',
+          language: 'en',
+          maxItems: currentMaxItems,
+          features: currentFeatures,
+          manualUpdate: 'dark theme'
+        }));
+        console.log('🌙 Switched to dark theme');
+      }
+
+      function increaseMaxItems() {
+        currentMaxItems = Math.min(currentMaxItems + 1, 10);
+        window.widget.setAttribute('config', JSON.stringify({
+          theme: 'current',
+          language: 'en',
+          maxItems: currentMaxItems,
+          features: currentFeatures,
+          manualUpdate: 'increased max items'
+        }));
+        console.log(`📈 Increased max items to: ${currentMaxItems}`);
+      }
+
+      function decreaseMaxItems() {
+        currentMaxItems = Math.max(currentMaxItems - 1, 1);
+        window.widget.setAttribute('config', JSON.stringify({
+          theme: 'current',
+          language: 'en',
+          maxItems: currentMaxItems,
+          features: currentFeatures,
+          manualUpdate: 'decreased max items'
+        }));
+        console.log(`📉 Decreased max items to: ${currentMaxItems}`);
+      }
+
+      function addRandomFeature() {
+        const availableFeatures = ['search', 'export', 'filter', 'sort', 'print', 'share', 'favorite'];
+        const newFeatures = availableFeatures.filter(f => !currentFeatures.includes(f));
+        
+        if (newFeatures.length > 0) {
+          const randomFeature = newFeatures[Math.floor(Math.random() * newFeatures.length)];
+          currentFeatures.push(randomFeature);
+          
+          window.widget.setAttribute('config', JSON.stringify({
+            theme: 'current',
+            language: 'en',
+            maxItems: currentMaxItems,
+            features: currentFeatures,
+            manualUpdate: 'added feature: ' + randomFeature
+          }));
+          console.log(`✨ Added feature: ${randomFeature}`);
+        } else {
+          // Reset features if all are added
+          currentFeatures = ['search'];
+          window.widget.setAttribute('config', JSON.stringify({
+            theme: 'current',
+            language: 'en',
+            maxItems: currentMaxItems,
+            features: currentFeatures,
+            manualUpdate: 'reset features'
+          }));
+          console.log('🔄 Reset features');
+        }
+      }
+
+      function logCurrentProps() {
+        const widget = window.widget;
+        console.log('=== Current Widget Attributes ===');
+        console.log('ID:', widget.getAttribute('id'));
+        console.log('Config:', widget.getAttribute('config'));
+        console.log('Href:', widget.getAttribute('href'));
+        console.log('================================');
+      }
+
+      // Href Navigation Functions
+      function setEmptyHref() {
+        console.log('🔄 Setting empty href...');
+        window.widget.setAttribute('href', '');
+      }
+
+      function setInternalRoute() {
+        console.log('🔄 Setting internal route...');
+        window.widget.setAttribute('href', '/employees/view/1');
+      }
+
+      function setExternalUrl() {
+        console.log('🔄 Setting external URL...');
+        window.widget.setAttribute('href', 'https://www.google.com');
+      }
+
+      function setApiUrl() {
+        console.log('🔄 Setting API URL...');
+        window.widget.setAttribute('href', 'https://jsonplaceholder.typicode.com/users');
+      }
+    </script>
+  </body>
+</html>

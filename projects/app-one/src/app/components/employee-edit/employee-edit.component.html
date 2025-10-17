@@ -1,0 +1,137 @@
+<div class="employee-edit-container">
+  <div class="edit-header">
+    <h1>Edit Employee</h1>
+    <a routerLink="/employees" class="btn btn-secondary">Back to List</a>
+  </div>
+
+  <div class="form-card">
+    <form (ngSubmit)="onSubmit()" #employeeForm="ngForm">
+      <div class="form-section">
+        <h3>Personal Information</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              [(ngModel)]="employee().firstName"
+              required
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              [(ngModel)]="employee().lastName"
+              required
+              class="form-control"
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="employee().email"
+              required
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              [(ngModel)]="employee().phone"
+              required
+              class="form-control"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Employment Details</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="department">Department *</label>
+            <select
+              id="department"
+              name="department"
+              [(ngModel)]="employee().department"
+              required
+              class="form-control"
+            >
+              <option value="">Select Department</option>
+              @for (dept of departments; track dept) {
+                <option [value]="dept">{{ dept }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="position">Position *</label>
+            <input
+              type="text"
+              id="position"
+              name="position"
+              [(ngModel)]="employee().position"
+              required
+              class="form-control"
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="salary">Salary *</label>
+            <input
+              type="number"
+              id="salary"
+              name="salary"
+              [(ngModel)]="employee().salary"
+              required
+              min="0"
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="hireDate">Hire Date *</label>
+            <input
+              type="date"
+              id="hireDate"
+              name="hireDate"
+              [ngModel]="employee().hireDate | date:'yyyy-MM-dd'"
+              (ngModelChange)="employee().hireDate = $event"
+              required
+              class="form-control"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="!employeeForm.form.valid" class="btn btn-primary">
+          Save Changes
+        </button>
+        <button type="button" (click)="cancel()" class="btn btn-secondary">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

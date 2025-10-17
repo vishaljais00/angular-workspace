@@ -1,0 +1,99 @@
+<div class="widget-info-container">
+  <div class="info-header">
+    <h1>Widget Properties Information</h1>
+    <a routerLink="/employees" class="btn btn-secondary">Back to Employees</a>
+  </div>
+
+  <div class="info-card">
+    <h2>Widget ID</h2>
+    <div class="info-value">
+      @if (id()) {
+        <strong>{{ id() }}</strong>
+      } @else {
+        <em class="no-data">No ID provided</em>
+      }
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2>Widget Href</h2>
+    <div class="info-value">
+      @if (href()) {
+        <strong>{{ href() }}</strong>
+        @if (href().startsWith('http')) {
+          <span class="badge badge-external">External URL</span>
+        } @else {
+          <span class="badge badge-internal">Internal Route</span>
+        }
+      } @else {
+        <em class="no-data">No href provided</em>
+      }
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2>Widget Configuration</h2>
+    @if (hasConfig()) {
+      <div class="config-grid">
+        @if (config().theme) {
+          <div class="config-item">
+            <span class="config-label">Theme:</span>
+            <span class="config-value">{{ config().theme }}</span>
+          </div>
+        }
+        @if (config().language) {
+          <div class="config-item">
+            <span class="config-label">Language:</span>
+            <span class="config-value">{{ config().language }}</span>
+          </div>
+        }
+        @if (config().maxItems) {
+          <div class="config-item">
+            <span class="config-label">Max Items:</span>
+            <span class="config-value">{{ config().maxItems }}</span>
+          </div>
+        }
+        @if (featuresList().length > 0) {
+          <div class="config-item full-width">
+            <span class="config-label">Features:</span>
+            <div class="features-list">
+              @for (feature of featuresList(); track feature) {
+                <span class="feature-badge">{{ feature }}</span>
+              }
+            </div>
+          </div>
+        }
+        @if (config()['autoUpdated']) {
+          <div class="config-item">
+            <span class="config-label">Auto Updated:</span>
+            <span class="config-value">✅ Yes</span>
+          </div>
+        }
+        @if (config()['timestamp']) {
+          <div class="config-item full-width">
+            <span class="config-label">Last Update:</span>
+            <span class="config-value">{{ config()['timestamp'] }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="json-section">
+        <h3>Raw JSON Configuration</h3>
+        <pre class="json-display">{{ configJson() }}</pre>
+      </div>
+    } @else {
+      <em class="no-data">No configuration provided</em>
+    }
+  </div>
+
+  <div class="info-card help-section">
+    <h2>💡 How It Works</h2>
+    <ul>
+      <li>Props are passed from the host HTML page to this Angular Element</li>
+      <li>The <code>config</code> attribute accepts a JSON string with various settings</li>
+      <li>The <code>href</code> attribute can be used to navigate to internal routes or external URLs</li>
+      <li>The <code>id</code> attribute provides a unique identifier for the widget instance</li>
+      <li>Props are reactive - when updated in the host page, they automatically update here!</li>
+    </ul>
+  </div>
+</div>

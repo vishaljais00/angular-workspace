@@ -1,0 +1,28 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <h1>{{ title() }} - Employee Management</h1>
+        @if (widgetId()) {
+          <span class="widget-id">Widget ID: {{ widgetId() }}</span>
+        }
+        @if (widgetConfig().theme) {
+          <span class="widget-theme">Theme: {{ widgetConfig().theme }}</span>
+        }
+      </div>
+      <div class="nav-links">
+        <a routerLink="/employees" routerLinkActive="active" class="nav-link">Employees</a>
+        <a routerLink="/employees/add" routerLinkActive="active" class="nav-link">Add Employee</a>
+        <a routerLink="/widget-info" routerLinkActive="active" class="nav-link">Widget Info</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Employee Management System. All rights reserved.</p>
+  </footer>
+</div>
