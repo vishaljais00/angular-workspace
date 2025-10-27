@@ -1,0 +1,76 @@
+<div class="reusable-pagination">
+  <!-- Items info -->
+  @if (showItemsInfo) {
+    <div class="pagination-info">
+      <span class="items-count">
+        @if (paginationState().totalItems === 0) {
+          No {{ itemType }} to display
+        } @else {
+          Showing {{ paginationState().startItem }} to {{ paginationState().endItem }} of {{ paginationState().totalItems }} {{ itemType }}
+        }
+      </span>
+    </div>
+  }
+
+  <!-- Pagination controls -->
+  @if (paginationState().totalPages > 1) {
+    <div class="pagination-controls">
+      <!-- First page -->
+      @if (showFirstLast) {
+        <button 
+          class="pagination-btn pagination-btn-nav" 
+          [disabled]="!paginationState().hasPrevious"
+          (click)="onFirstPage()"
+          title="First page"
+          type="button">
+          <i class="ri-skip-back-line"></i>
+        </button>
+      }
+
+      <!-- Previous page -->
+      <button 
+        class="pagination-btn pagination-btn-nav" 
+        [disabled]="!paginationState().hasPrevious"
+        (click)="onPreviousPage()"
+        title="Previous page"
+        type="button">
+        <i class="ri-arrow-left-s-line"></i>
+      </button>
+
+      <!-- Page numbers -->
+      <div class="page-numbers">
+        @for (page of getVisiblePages(); track page) {
+          <button 
+            class="pagination-btn pagination-btn-page" 
+            [class.active]="page === paginationState().currentPage"
+            (click)="onPageClick(page)"
+            type="button">
+            {{ page }}
+          </button>
+        }
+      </div>
+
+      <!-- Next page -->
+      <button 
+        class="pagination-btn pagination-btn-nav" 
+        [disabled]="!paginationState().hasNext"
+        (click)="onNextPage()"
+        title="Next page"
+        type="button">
+        <i class="ri-arrow-right-s-line"></i>
+      </button>
+
+      <!-- Last page -->
+      @if (showFirstLast) {
+        <button 
+          class="pagination-btn pagination-btn-nav" 
+          [disabled]="!paginationState().hasNext"
+          (click)="onLastPage()"
+          title="Last page"
+          type="button">
+          <i class="ri-skip-forward-line"></i>
+        </button>
+      }
+    </div>
+  }
+</div>

@@ -110,6 +110,21 @@ Example usage:
 - **Selector**: `app-root`
 - **Status**: Placeholder for future development
 
+### HMCL Employees
+- **Location**: `projects/hmcl-employees`
+- **Type**: Standard Angular Application (SPA)
+- **Styling**: SCSS (Sass)
+- **Selector**: `app-root`
+- **Purpose**: New employee management application for HMCL
+- **Status**: Fresh setup, ready for development
+
+#### Features
+- ✅ SCSS for advanced styling capabilities
+- ✅ Routing enabled
+- ✅ Standalone components architecture
+- ✅ Build configurations (dev, production, UAT)
+- ✅ Base href support for subdirectory deployment
+
 ## 🛠️ Technology Stack
 
 - **Angular**: v20.3.0 (Standalone Components)
@@ -146,11 +161,14 @@ npm start
 ### Start Individual Applications
 
 ```bash
-# Start app-one (default port: 4200)
+# Start app-one (Angular Element - default port: 4200)
 npm run start:app-one
 
 # Start app-two (default port: 4200)
 npm run start:app-two
+
+# Start hmcl-employees (SCSS-based app - default port: 4200)
+npm run start:hmcl-employees
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/` (or the assigned port if 4200 is in use). The application will automatically reload whenever you modify any of the source files.
@@ -190,19 +208,49 @@ npm run build
 ### Build Individual Applications
 
 ```bash
-# Build app-one for production
+# Build app-one for production (base href: /app.administrator/)
 npm run build:app-one
+
+# Build app-one for development (base href: /)
+npm run build:app-one:dev
+
+# Build app-one for UAT (base href: https://globalbusiness-uat.hmcl.biz/app.administrator/)
+npm run build:app-one:uat
 
 # Build app-two for production
 npm run build:app-two
+
+# Build hmcl-employees for production (base href: /hmcl-employees/)
+npm run build:hmcl-employees
+
+# Build hmcl-employees for development (base href: /)
+npm run build:hmcl-employees:dev
+
+# Build hmcl-employees for UAT (base href: https://globalbusiness-uat.hmcl.biz/hmcl-employees/)
+npm run build:hmcl-employees:uat
 ```
 
 Build artifacts will be stored in the `dist/` directory.
 
 ### Build Configurations
 
-- **Production**: Optimized build with minification and tree-shaking
-- **Development**: Unoptimized build with source maps for debugging
+The applications support multiple build configurations with different base href settings:
+
+#### App One (Angular Element)
+| Configuration | Command | Base Href | Use Case |
+|--------------|---------|-----------|----------|
+| Development | `npm run build:app-one:dev` | `/` | Local testing |
+| Production | `npm run build:app-one` | `/app.administrator/` | Production deployment |
+| UAT | `npm run build:app-one:uat` | `https://globalbusiness-uat.hmcl.biz/app.administrator/` | UAT environment |
+
+#### HMCL Employees (Standard Angular App)
+| Configuration | Command | Base Href | Use Case |
+|--------------|---------|-----------|----------|
+| Development | `npm run build:hmcl-employees:dev` | `/` | Local testing |
+| Production | `npm run build:hmcl-employees` | `/hmcl-employees/` | Production deployment |
+| UAT | `npm run build:hmcl-employees:uat` | `https://globalbusiness-uat.hmcl.biz/hmcl-employees/` | UAT environment |
+
+**📖 For detailed deployment instructions and base href configuration, see [BUILD_CONFIGURATIONS.md](./BUILD_CONFIGURATIONS.md)**
 
 ## 🧪 Testing
 
@@ -309,11 +357,17 @@ Prettier is configured with the following rules:
 | Script | Description |
 |--------|-------------|
 | `npm start` | Start the default development server |
-| `npm run start:app-one` | Start app-one development server |
+| `npm run start:app-one` | Start app-one development server (Angular Element) |
 | `npm run start:app-two` | Start app-two development server |
+| `npm run start:hmcl-employees` | Start hmcl-employees development server (SCSS) |
 | `npm run build` | Build all applications for production |
-| `npm run build:app-one` | Build app-one for production |
+| `npm run build:app-one` | Build app-one for production (base href: /app.administrator/) |
+| `npm run build:app-one:dev` | Build app-one for development (base href: /) |
+| `npm run build:app-one:uat` | Build app-one for UAT environment (full URL base href) |
 | `npm run build:app-two` | Build app-two for production |
+| `npm run build:hmcl-employees` | Build hmcl-employees for production (base href: /hmcl-employees/) |
+| `npm run build:hmcl-employees:dev` | Build hmcl-employees for development (base href: /) |
+| `npm run build:hmcl-employees:uat` | Build hmcl-employees for UAT (full URL base href) |
 | `npm run watch` | Build in watch mode for development |
 | `npm test` | Run unit tests |
 

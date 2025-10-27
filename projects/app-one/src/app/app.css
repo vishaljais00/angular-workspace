@@ -35,7 +35,8 @@
 }
 
 .widget-id,
-.widget-theme {
+.widget-theme,
+.widget-base {
   display: inline-block;
   margin-left: 1rem;
   font-size: 0.875rem;
@@ -43,6 +44,14 @@
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-weight: 500;
+}
+
+.widget-base {
+  background-color: rgba(255, 193, 7, 0.3);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .nav-links {

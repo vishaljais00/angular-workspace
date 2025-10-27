@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <title>Angular Element Host - Props Demo</title>
-    <link rel="stylesheet" href="./modules/angular-element-demo/dist/angular-element-demo/browser/styles.css">
     <style>
       body {
         font-family: Arial, sans-serif;
@@ -46,20 +45,17 @@
         background: #545b62;
       }
     </style>
+    <link rel="stylesheet" href="/dist/hmcl-employees/browser/styles.css" media="print" onload="this.media='all'"><noscript></noscript>
   </head>
   <body>
-    <div class="demo-section">
-      <h1>Angular Element Props Demo</h1>
-      <p>This page demonstrates how to pass props to an Angular Element and use them in your Angular application.</p>
-    </div>
 
     <div class="demo-section">
       <h2>Widget with Props</h2>
-      <my-angular-widget 
+      <hmcl-employees-widget
         id="widget-123" 
         config='{"theme": "dark", "language": "en", "maxItems": 3, "features": ["search", "export", "filter"]}' 
         href="/">
-      </my-angular-widget>
+      </hmcl-employees-widget>
     </div>
 
     <div class="demo-section">
@@ -84,24 +80,40 @@
     </div>
 
     <!-- Load Angular bundle as ES modules -->
-    <script type="module" src="./dist/app-one/browser/polyfills.js"></script>
-    <script type="module" src="./dist/app-one/browser/main.js"></script>
+    <!-- <script type="module" src="./dist/app-one/browser/polyfills.js"></script>
+    <script type="module" src="./dist/app-one/browser/main.js"></script> -->
+    
+    <!-- Load HMCL Employees Widget -->
+    <script type="module" src="./dist/hmcl-employees/browser/polyfills.js"></script>
+    <script type="module" src="./dist/hmcl-employees/browser/main.js"></script>
 
     <script>
       let currentMaxItems = 3;
       let currentFeatures = ['search', 'export', 'filter'];
       
       // Wait for the Angular element to be defined
-      customElements.whenDefined('my-angular-widget').then(() => {
+      customElements.whenDefined('hmcl-employees-widget').then(() => {
         console.log('🎉 Angular widget is ready!');
-        const widget = document.querySelector('my-angular-widget');
+        const widget = document.querySelector('hmcl-employees-widget');
         
-        // Auto-update props every 10 seconds for demo
-        setInterval(() => {
+        // Make widget globally accessible for button functions
+        window.widget = widget;
+      });
+      
+      // Wait for HMCL Employees widget
+      customElements.whenDefined('hmcl-employees-widget').then(() => {
+        console.log('🎉 HMCL Employees widget is ready!');
+        const hmclWidget = document.querySelector('hmcl-employees-widget');
+        window.hmclWidget = hmclWidget;
+      });
+      
+      // Auto-update props every 10 seconds for demo (commented out)
+      /*
+      setInterval(() => {
           const randomThemes = ['light', 'dark', 'blue', 'green'];
           const randomTheme = randomThemes[Math.floor(Math.random() * randomThemes.length)];
           
-          widget.setAttribute('config', JSON.stringify({
+          window.widget.setAttribute('config', JSON.stringify({
             theme: randomTheme,
             language: 'en',
             maxItems: currentMaxItems,
@@ -112,10 +124,7 @@
           
           console.log(`🔄 Auto-updated theme to: ${randomTheme}`);
         }, 10000);
-
-        // Make widget globally accessible for button functions
-        window.widget = widget;
-      });
+      */
 
       // Button functions
       function updateToLightTheme() {

@@ -1,0 +1,16 @@
+<button 
+  [type]="type"
+  [disabled]="disabled"
+  [class.full-width]="fullWidth"
+  [ngStyle]="buttonStyles"
+  (click)="onClick($event)"
+  class="btn-reusable"
+>
+  @if (icon && iconPosition === 'left') {
+    <i [class]="icon"></i>
+  }
+  <span class="btn-text">{{ text }}</span>
+  @if (icon && iconPosition === 'right') {
+    <i [class]="icon"></i>
+  }
+</button>

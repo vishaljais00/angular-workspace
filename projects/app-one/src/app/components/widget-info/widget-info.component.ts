@@ -21,4 +21,16 @@ export class WidgetInfoComponent {
   configJson = computed(() => JSON.stringify(this.config(), null, 2));
   featuresList = computed(() => this.config().features || []);
   hasConfig = computed(() => Object.keys(this.config()).length > 0);
+  
+  // Get base href from document
+  buildBaseHref = computed(() => {
+    const baseElement = document.querySelector('base');
+    return baseElement?.getAttribute('href') || '/';
+  });
+  
+  fullUrl = computed(() => {
+    const base = this.buildBaseHref();
+    const hash = window.location.hash;
+    return base !== '/' ? `${base}${hash}` : hash;
+  });
 }

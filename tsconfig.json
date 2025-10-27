@@ -35,6 +35,12 @@
     },
     {
       "path": "./projects/app-two/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/hmcl-employees/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/hmcl-employees/tsconfig.spec.json"
     }
   ]
 }

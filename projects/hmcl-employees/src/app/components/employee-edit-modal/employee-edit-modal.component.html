@@ -1,0 +1,211 @@
+@if (isOpen) {
+  <div class="modal-overlay" (click)="onBackdropClick($event)">
+    <div class="modal-container design-box-1 design-box-2">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h2>{{ mode === 'add' ? 'Add New Employee' : 'Edit Employee - ' + formData.name }}</h2>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form #employeeForm="ngForm">
+          <!-- Employee ID -->
+          <div class="form-group">
+            <label for="employeeId">Employee ID:</label>
+            <input 
+              type="text" 
+              id="employeeId" 
+              class="form-control"
+              [(ngModel)]="formData.id"
+              name="employeeId"
+              placeholder="HMCL-EMP-10002"
+              readonly
+            />
+          </div>
+
+          <!-- Employee Type -->
+          <div class="form-group">
+            <label for="employeeType">
+              Employee Type: <span class="required">*</span>
+            </label>
+            <select 
+              id="employeeType" 
+              class="form-control"
+              [(ngModel)]="formData.role"
+              name="employeeType"
+              required
+            >
+              <option value="" disabled>Select Employee Type</option>
+              @for (type of employeeTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Employee Code -->
+          <div class="form-group">
+            <label for="employeeCode">Employee Code:</label>
+            <input 
+              type="text" 
+              id="employeeCode" 
+              class="form-control"
+              [(ngModel)]="formData.code"
+              name="employeeCode"
+              placeholder="3813"
+            />
+          </div>
+
+          <!-- Employee Name -->
+          <div class="form-group">
+            <label for="employeeName">
+              Employee Name: <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="employeeName" 
+              class="form-control"
+              [(ngModel)]="formData.name"
+              name="employeeName"
+              placeholder="Manish Sarna"
+              required
+            />
+          </div>
+
+          <!-- Employee Mobile -->
+          <div class="form-group">
+            <label for="employeeMobile">Employee Mobile No:</label>
+            <input 
+              type="text" 
+              id="employeeMobile" 
+              class="form-control"
+              [(ngModel)]="formData.phone"
+              name="employeeMobile"
+              placeholder="+919999175710"
+            />
+            <small class="form-hint">**Please include your country code when entering your mobile number.</small>
+          </div>
+
+          <!-- Divider (Add mode only) -->
+          @if (mode === 'add') {
+            <hr class="section-divider">
+          }
+
+          <!-- Employee Email -->
+          <div class="form-group">
+            <label for="employeeEmail">
+              Employee Email ID: <span class="required">*</span>
+            </label>
+            <input 
+              type="email" 
+              id="employeeEmail" 
+              class="form-control"
+              [(ngModel)]="formData.email"
+              name="employeeEmail"
+              placeholder="manish.sarna@heromotocorp.com"
+            />
+            <small class="form-hint">**This email will be used for notification purpose.</small>
+          </div>
+
+          <!-- Email Address (Add mode only) -->
+          @if (mode === 'add') {
+            <div class="form-group">
+              <label for="emailAddress">Email Address:</label>
+              <input 
+                type="email" 
+                id="emailAddress" 
+                class="form-control"
+                [(ngModel)]="formData.emailAddress"
+                name="emailAddress"
+                placeholder="Enter Email Address"
+              />
+              <small class="form-hint">**Enter email address to enable OTP based login.</small>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+              <label for="username">
+                Username: <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="username" 
+                class="form-control"
+                [(ngModel)]="formData.username"
+                name="username"
+                placeholder="Enter Login Username"
+                required
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password">
+                Password: <span class="required">*</span>
+              </label>
+              <div class="password-field">
+                <input 
+                  type="text" 
+                  id="password" 
+                  class="form-control"
+                  [(ngModel)]="formData.password"
+                  name="password"
+                  placeholder="Hero@2022"
+                  required
+                />
+                <button type="button" class="btn-generate" (click)="generatePassword()">
+                  <i class="ri-refresh-line"></i> Generate
+                </button>
+              </div>
+              <small class="form-hint">**Password should be at least 8 characters in length with at least one upper case letter, one lower case letter, one number, and one special character.</small>
+            </div>
+          }
+
+          <!-- Status -->
+          <div class="form-group">
+            <label>Status:</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input 
+                  type="radio" 
+                  name="status" 
+                  value="Active"
+                  [(ngModel)]="formData.status"
+                />
+                <span class="radio-custom"></span>
+                Active
+              </label>
+              <label class="radio-label">
+                <input 
+                  type="radio" 
+                  name="status" 
+                  value="Inactive"
+                  [(ngModel)]="formData.status"
+                />
+                <span class="radio-custom"></span>
+                Inactive
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <app-button
+          text="Cancel"
+          [backgroundColor]="'#e63946'"
+          [textColor]="'#fff'"
+          (buttonClick)="onCancel()"
+        ></app-button>
+        
+        <app-button
+          text="Save"
+          [backgroundColor]="'#000'"
+          [textColor]="'#fff'"
+          [disabled]="!isFormValid()"
+          (buttonClick)="onSave()"
+        ></app-button>
+      </div>
+    </div>
+  </div>
+}

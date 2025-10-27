@@ -1,0 +1,91 @@
+@if (isOpen) {
+  <div class="modal-overlay" (click)="onBackdropClick($event)">
+    <div class="modal-container design-box-1 design-box-2">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h2>Excel Import for HMCL Employees</h2>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form #importForm="ngForm">
+          <!-- Employees For -->
+          <div class="form-group">
+            <label for="employeesFor">Employees For:</label>
+            <input 
+              type="text" 
+              id="employeesFor" 
+              class="form-control"
+              [(ngModel)]="formData.employeesFor"
+              name="employeesFor"
+              placeholder="HMCL-EMP"
+              readonly
+            />
+          </div>
+
+          <!-- Upload Excel -->
+          <div class="form-group">
+            <label for="uploadExcel">
+              Upload Excel: <span class="required">*</span>
+            </label>
+            <div class="file-input-wrapper">
+              <input 
+                type="file" 
+                id="uploadExcel" 
+                class="file-input"
+                accept=".xlsx,.xls"
+                (change)="onFileChange($event)"
+                name="uploadExcel"
+                required
+              />
+              <label for="uploadExcel" class="file-input-label">
+                <span class="file-button">Choose file</span>
+                <span class="file-name">{{ formData.file?.name || 'No file chosen' }}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- No Of Employees -->
+          <div class="form-group">
+            <label for="noOfEmployees">
+              No Of Employees: <span class="required">*</span>
+            </label>
+            <div class="input-with-action">
+              <input 
+                type="number" 
+                id="noOfEmployees" 
+                class="form-control"
+                [(ngModel)]="formData.noOfEmployees"
+                name="noOfEmployees"
+                placeholder="150"
+                [max]="maxEmployees"
+                required
+              />
+              <button type="button" class="btn-samplesheet" (click)="onDownloadSamplesheet()">
+                <i class="ri-download-2-line"></i> Samplesheet
+              </button>
+            </div>
+            <div class="field-note">**Maximum {{ maxEmployees }}</div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <app-button
+          text="Cancel"
+          [backgroundColor]="'#e63946'"
+          [textColor]="'#fff'"
+          (buttonClick)="onClose()"
+        ></app-button>
+        
+        <app-button
+          text="Save"
+          [backgroundColor]="'#000'"
+          [textColor]="'#fff'"
+          (buttonClick)="onSave()"
+        ></app-button>
+      </div>
+    </div>
+  </div>
+}

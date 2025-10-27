@@ -1,0 +1,73 @@
+.employee-page-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    width: 100%;
+  }
+
+  .employee-page-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .page-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #212529;
+    }
+  }
+
+  .employee-page-content {
+    flex: 1;
+    padding: 2rem 0;
+
+    // Remove any default margins from child components
+    :deep(> *:first-child) {
+      margin-top: 0;
+    }
+  }
+
+  .employee-page-footer {
+    background-color: #fff;
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 0;
+    margin-top: auto;
+    
+    // Hidden by default, can be shown if footer content is added
+    display: none;
+    
+    &:not(:empty) {
+      display: block;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .employee-page-layout {
+    .container {
+      padding: 0 0.75rem;
+    }
+
+    .employee-page-header {
+      .page-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .employee-page-content {
+      padding: 1.5rem 0;
+    }
+  }
+}

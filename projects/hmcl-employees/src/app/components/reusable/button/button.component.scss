@@ -1,0 +1,84 @@
+.btn-reusable {
+  // Use CSS custom properties that will be set from parent
+  background: transparent;
+  color: var(--text-color, #fff);
+  padding: 0.6rem 2.5rem;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  // Skewed background effect using pseudo-element
+  &::before {
+    content: '';
+    position: absolute;
+    width: calc(100% + 40px);
+    height: calc(100% + 8px);
+    transform: skew(-40deg);
+    top: -4px;
+    left: -20px;
+    display: block;
+    background: var(--bg-color, #000);
+    z-index: -1;
+    transition: background 0.2s;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    &::before {
+      filter: brightness(1.1);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+
+    &::before {
+      filter: brightness(0.95);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    &::before {
+      background: #6c757d;
+    }
+  }
+
+  // Icon styling
+  i {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .btn-text {
+    line-height: 1;
+  }
+
+  // Full width variant
+  &.full-width {
+    width: 100%;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .btn-reusable {
+    padding: 0.7rem 2rem;
+    font-size: 13px;
+
+    i {
+      font-size: 14px;
+    }
+  }
+}

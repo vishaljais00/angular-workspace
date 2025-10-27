@@ -1,0 +1,148 @@
+<div class="employee-list-container">
+  <!-- Header Actions -->
+  <div class="header-actions">
+    <button class="btn btn-outline" (click)="onExportExcel()">
+     <i class="ri-file-excel-2-line"></i>
+      Export Excel
+    </button>
+
+    <button class="btn btn-outline" (click)="onImportExcel($event)">
+      <i class="ri-upload-2-line"></i>
+      Import Excel
+    </button>
+
+    <button class="btn btn-primary" (click)="onAddEmployee()">
+      <i class="ri-user-add-line"></i>
+      New Employee
+    </button>
+  </div>
+
+  <!-- Search Bar and Filter Pills Container -->
+  <div class="search-filter-sticky">
+    <!-- Search Bar -->
+    <div class="header-bar">
+        <div class="search-container">
+        <i class="ri-search-line search-icon"></i>
+        <input 
+            type="text" 
+            class="search-input" 
+            placeholder="Search Employees"
+            [value]="searchQuery()"
+            (input)="onSearchChange($event)"
+        />
+        </div>
+
+        <!-- Role Filter Pills -->
+        <div class="filter-pills">
+        @for (role of roles(); track role) {
+            <button 
+            class="pill"
+            [class.active]="selectedRole() === role"
+            (click)="onRoleFilter(role)"
+            >
+            {{ role }}
+            </button>
+        }
+        </div>
+    </div>
+  </div>
+
+  <!-- Employee Cards -->
+  <div class="employee-cards">
+    @if (filteredEmployees().length === 0) {
+      <div class="no-results">
+        <p>No employees found</p>
+      </div>
+    }
+
+    @for (employee of paginatedEmployees; track employee.id) {
+      <div class="employee-card">
+        <div class="card-left">
+          <div class="avatar">
+            {{ getInitials(employee.name) }}
+          </div>
+          
+          <div class="employee-info">
+            <h3 class="employee-name">{{ employee.name }}</h3>
+            <p class="employee-role">{{ employee.role }}</p>
+            <p class="employee-code">Code: {{ employee.code }}</p>
+          </div>
+        </div>
+
+        <div class="card-center">
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="ri-phone-line"></i>
+              @if (employee.phone) {
+                <span>{{ employee.phone }}</span>
+              } @else {
+                <span class="text-muted">No Mobile Added</span>
+              }
+            </div>
+
+            <div class="contact-item">
+              <i class="ri-mail-line"></i>
+              @if (employee.email) {
+                <span>{{ employee.email }}</span>
+              } @else {
+                <span class="text-muted">No Email Added</span>
+              }
+            </div>
+          </div>
+
+          <span class="status-badge" [class.active]="employee.status === 'Active'">
+            {{ employee.status }}
+          </span>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-icon btn-edit" (click)="onEdit(employee.id)" title="Edit">
+            <i class="ri-edit-line"></i>
+            Edit
+          </button>
+
+          <button class="btn-icon btn-reset" (click)="onResetCredentials(employee.id)" title="Reset Credentials">
+            <i class="ri-lock-password-line"></i>
+            Reset Credentials
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Reusable Pagination -->
+  <app-reusable-pagination
+    [totalItems]="totalItems"
+    [pageSize]="pageSize"
+    [maxVisiblePages]="5"
+    [showItemsInfo]="true"
+    [showFirstLast]="true"
+    [itemType]="'employees'"
+    (stateChange)="onPaginationStateChange($event)"
+  ></app-reusable-pagination>
+</div>
+
+<!-- Edit/Add Employee Modal -->
+<!-- Edit/Add Employee Modal -->
+<app-employee-edit-modal
+  [employeeId]="selectedEmployeeId"
+  [isOpen]="isEditModalOpen"
+  [mode]="modalMode"
+  (closeModal)="onCloseEditModal()"
+  (employeeSaved)="onEmployeeSaved()"
+></app-employee-edit-modal>
+
+<!-- Reset Credentials Modal -->
+<app-reset-credentials-modal
+  [employeeId]="selectedEmployeeId"
+  [isOpen]="isResetModalOpen"
+  (closeModal)="onCloseResetModal()"
+  (credentialsUpdated)="onCredentialsUpdated()"
+></app-reset-credentials-modal>
+
+<!-- Import Employee Modal -->
+<app-import-employee-modal
+  [isOpen]="isImportModalOpen"
+  (closeModal)="onCloseImportModal()"
+  (importCompleted)="onImportCompleted()"
+></app-import-employee-modal>

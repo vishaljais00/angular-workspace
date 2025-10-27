@@ -9,6 +9,9 @@
         @if (widgetConfig().theme) {
           <span class="widget-theme">Theme: {{ widgetConfig().theme }}</span>
         }
+        @if (buildBaseHref() !== '/') {
+          <span class="widget-base">Base: {{ buildBaseHref() }}</span>
+        }
       </div>
       <div class="nav-links">
         <a routerLink="/employees" routerLinkActive="active" class="nav-link">Employees</a>

@@ -14,6 +14,7 @@ export class App implements OnInit, OnChanges {
   @Input() id?: string;
 
   protected readonly title = signal('app-one');
+  protected readonly buildBaseHref = signal<string>('');
   private router = inject(Router);
   private propsService = inject(WidgetPropsService);
 
@@ -27,6 +28,14 @@ export class App implements OnInit, OnChanges {
     if (this.config) this.propsService.setConfig(this.config);
     if (this.href) this.propsService.setHref(this.href);
     if (this.id) this.propsService.setId(this.id);
+
+    // Get the base href that was set at build time
+    const baseElement = document.querySelector('base');
+    if (baseElement) {
+      const href = baseElement.getAttribute('href') || '/';
+      this.buildBaseHref.set(href);
+      console.log('🔗 Base href from build:', href);
+    }
 
     // Handle initial navigation based on href
     this.handleHrefNavigation();
